@@ -1,0 +1,141 @@
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.5rem;
+  background: #1a1a1a;
+}
+
+.json-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid #333;
+}
+
+.json-header h2 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin: 0;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.format-btn,
+.copy-btn,
+.clear-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.format-btn {
+  background: #2a7fff;
+  color: white;
+}
+
+.format-btn:hover:not(:disabled) {
+  background: #3d8fff;
+  transform: translateY(-1px);
+}
+
+.copy-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.copy-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.clear-btn {
+  background: #d32f2f;
+  color: white;
+}
+
+.clear-btn:hover {
+  background: #e53935;
+  transform: translateY(-1px);
+}
+
+.format-btn:disabled,
+.copy-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.json-output {
+  flex: 1;
+  width: 100%;
+  padding: 1.5rem;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #4ec9b0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: none;
+  overflow-y: auto;
+}
+
+.json-output:focus {
+  outline: none;
+  border-color: #4a9eff;
+}
+
+.json-output::placeholder {
+  color: #666;
+}
+
+/* Scrollbar styling */
+.json-output::-webkit-scrollbar {
+  width: 8px;
+}
+
+.json-output::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+.json-output::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+
+.json-output::-webkit-scrollbar-thumb:hover {
+  background: #505050;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .right-panel {
+    padding: 0.8rem;
+  }
+
+  .json-header {
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+
+  .button-group {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .format-btn,
+  .copy-btn,
+  .clear-btn {
+    flex: 1;
+  }
+}
