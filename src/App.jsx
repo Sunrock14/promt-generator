@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
+import LanguageSwitcher from './components/LanguageSwitcher'
 
 // Default example prompt - simple portrait
 const defaultPromptData = {
@@ -131,17 +132,22 @@ function App() {
   }
 
   return (
-    <div className="app-container">
-      <LeftPanel
-        promptData={promptData}
-        updatePromptData={updatePromptData}
-        setJsonOutput={setJsonOutput}
-      />
-      <RightPanel
-        jsonOutput={jsonOutput}
-        setJsonOutput={setJsonOutput}
-        clearAll={clearAll}
-      />
+    <div className="app-shell">
+      <div className="app-toolbar">
+        <LanguageSwitcher />
+      </div>
+      <div className="app-container">
+        <LeftPanel
+          promptData={promptData}
+          updatePromptData={updatePromptData}
+          setJsonOutput={setJsonOutput}
+        />
+        <RightPanel
+          jsonOutput={jsonOutput}
+          setJsonOutput={setJsonOutput}
+          clearAll={clearAll}
+        />
+      </div>
     </div>
   )
 }

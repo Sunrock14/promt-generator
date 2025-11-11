@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import './RightPanel.css'
+import { useTranslation } from '../i18n/TranslationProvider'
 
 const RightPanel = ({ jsonOutput, setJsonOutput, clearAll }) => {
   const [copyStatus, setCopyStatus] = useState('')
+  const { t } = useTranslation()
 
   const copyJSON = () => {
     navigator.clipboard.writeText(jsonOutput)
       .then(() => {
-        setCopyStatus('Copied!')
+        setCopyStatus('copied')
         setTimeout(() => setCopyStatus(''), 2000)
       })
       .catch(() => {
-        setCopyStatus('Failed to copy')
+        setCopyStatus('failed')
         setTimeout(() => setCopyStatus(''), 2000)
       })
   }
@@ -25,29 +27,31 @@ const RightPanel = ({ jsonOutput, setJsonOutput, clearAll }) => {
       const parsed = JSON.parse(jsonOutput)
       setJsonOutput(JSON.stringify(parsed, null, 2))
     } catch (error) {
-      alert('Invalid JSON format')
+      alert(t('rightPanel.alerts.invalidJson'))
     }
   }
 
   const handleClear = () => {
-    if (confirm('Are you sure you want to clear all fields?')) {
+    if (confirm(t('rightPanel.alerts.confirmClear'))) {
       clearAll()
     }
   }
 
+  const copyButtonLabel = copyStatus ? t(`rightPanel.notifications.${copyStatus}`) : t('rightPanel.buttons.copy')
+
   return (
     <div className="right-panel">
       <div className="json-header">
-        <h2>Generated JSON</h2>
+        <h2>{t('rightPanel.title')}</h2>
         <div className="button-group">
           <button className="format-btn" onClick={formatJSON} disabled={!jsonOutput}>
-            Format
+            {t('rightPanel.buttons.format')}
           </button>
           <button className="copy-btn" onClick={copyJSON} disabled={!jsonOutput}>
-            {copyStatus || 'Copy'}
+            {copyButtonLabel}
           </button>
           <button className="clear-btn" onClick={handleClear}>
-            Clear
+            {t('rightPanel.buttons.clear')}
           </button>
         </div>
       </div>
@@ -55,7 +59,7 @@ const RightPanel = ({ jsonOutput, setJsonOutput, clearAll }) => {
         className="json-output"
         value={jsonOutput}
         onChange={handleJsonEdit}
-        placeholder="Your generated JSON will appear here automatically. You can edit it manually..."
+        placeholder={t('common.placeholders.jsonOutput')}
       />
     </div>
   )

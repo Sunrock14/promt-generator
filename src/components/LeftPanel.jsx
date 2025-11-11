@@ -1,22 +1,28 @@
 import { useEffect, useState } from 'react'
 import CreatableSelect from 'react-select/creatable'
 import './LeftPanel.css'
+import { useDropdownOptions } from '../hooks/useDropdownOptions'
+import { useTranslation } from '../i18n/TranslationProvider'
+
+const FieldLabel = ({ id, label, helper }) => (
+  <div className="label-stack">
+    <label htmlFor={id}>{label}</label>
+    {helper && <span className="helper-text">{helper}</span>}
+  </div>
+)
+
+const SectionHelper = ({ text }) => (
+  text ? <p className="section-helper">{text}</p> : null
+)
+
+const fieldId = (name) => `field-${name}`
 
 const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
-  const [dropdownOptions] = useState({
-    gender: ['female', 'male', 'non-binary'],
-    age: ['child', 'teenager', 'young adult', 'middle-aged', 'elderly'],
-    shotType: ['full-body', 'portrait', 'close-up', 'medium shot', 'wide shot'],
-    setting: ['indoor photo studio', 'outdoor', 'urban', 'nature', 'beach', 'forest'],
-    lensType: ['35mm prime lens', '50mm prime lens', '85mm prime lens', '24-70mm zoom lens', 'wide-angle lens', 'telephoto lens'],
-    aperture: ['f/1.4', 'f/1.8', 'f/2.8', 'f/4', 'f/5.6', 'f/8'],
-    filmStock: ['Kodak Portra 400', 'Kodak Portra 800', 'Fujifilm Pro 400H', 'Cinestill 800T', 'Ilford HP5'],
-    iso: ['100', '200', '400', '800', '1600'],
-    tone: ['realistic film photography', 'digital photography', 'vintage', 'modern'],
-    aesthetic: ['cinematic fashion editorial', 'documentary', 'fine art', 'commercial', 'street photography'],
-    resolution: ['4K (3840x2160)', '8K (7680x4320)', '1080p (1920x1080)'],
-    aspectRatio: ['16:9', '3:4', '1:1', '9:16', '21:9']
-  })
+  const { dropdownOptions, addCustomOption } = useDropdownOptions()
+  const { t } = useTranslation()
+  const selectPlaceholder = t('common.placeholders.selectOrType')
+  const selectMultiPlaceholder = t('common.placeholders.selectOrTypeMulti')
+  const getPlaceholder = (key) => t(`leftPanel.placeholders.${key}`)
 
   const [lightingEnabled, setLightingEnabled] = useState({
     keyLight: !!promptData.lighting.keyLight,
@@ -25,7 +31,6 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
     backgroundLight: !!promptData.lighting.backgroundLight
   })
 
-  // Real-time JSON generation
   useEffect(() => {
     const output = {
       prompt: {},
@@ -33,12 +38,10 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
       negative_prompt: {}
     }
 
-    // Main description
     if (promptData.mainDescription) {
       output.prompt.description = promptData.mainDescription
     }
 
-    // Subject details
     const subjectDetails = {}
     if (promptData.subject.gender) subjectDetails.gender = promptData.subject.gender
     if (promptData.subject.age) subjectDetails.age = promptData.subject.age
@@ -55,7 +58,6 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
 
     if (Object.keys(subjectDetails).length > 0) output.prompt.subject_details = subjectDetails
 
-    // Environment
     const environment = {}
     if (promptData.environment.setting) environment.setting = promptData.environment.setting
     if (promptData.environment.atmosphere) environment.atmosphere = promptData.environment.atmosphere
@@ -63,7 +65,6 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
     if (promptData.environment.floorMaterial) environment.floor_material = promptData.environment.floorMaterial
     if (Object.keys(environment).length > 0) output.prompt.environment = environment
 
-    // Camera settings
     const cameraSettings = {}
     if (promptData.camera.lensType) cameraSettings.lens_type = promptData.camera.lensType
     if (promptData.camera.aperture) cameraSettings.aperture = promptData.camera.aperture
@@ -73,7 +74,6 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
     if (promptData.camera.focusPoint) cameraSettings.focus_point = promptData.camera.focusPoint
     if (Object.keys(cameraSettings).length > 0) output.prompt.camera_settings = cameraSettings
 
-    // Lighting
     const lightingSetup = {}
     Object.entries(promptData.lighting).forEach(([key, value]) => {
       if (value && (value.type || value.position || value.intensity)) {
@@ -88,7 +88,6 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
     })
     if (Object.keys(lightingSetup).length > 0) output.prompt.lighting_setup = lightingSetup
 
-    // Style
     const style = {}
     if (promptData.style.tone) style.tone = promptData.style.tone
     if (promptData.style.aesthetic && promptData.style.aesthetic.length > 0) {
@@ -97,11 +96,9 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
     if (promptData.style.mood) style.mood = promptData.style.mood
     if (Object.keys(style).length > 0) output.prompt.style = style
 
-    // Output preferences
     if (promptData.output.resolution) output.output_preferences.resolution = promptData.output.resolution
     if (promptData.output.aspectRatio) output.output_preferences.aspect_ratio = promptData.output.aspectRatio
 
-    // Negative prompt
     if (promptData.negativePrompt.excludeVisuals && promptData.negativePrompt.excludeVisuals.length > 0) {
       output.negative_prompt.exclude_visuals = promptData.negativePrompt.excludeVisuals
     }
@@ -109,7 +106,6 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
       output.negative_prompt.exclude_styles = promptData.negativePrompt.excludeStyles
     }
 
-    // Clean up empty objects
     if (Object.keys(output.prompt).length === 0) delete output.prompt
     if (Object.keys(output.output_preferences).length === 0) delete output.output_preferences
     if (Object.keys(output.negative_prompt).length === 0) delete output.negative_prompt
@@ -179,388 +175,593 @@ const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
   }
 
   const toOption = (value) => ({ value, label: value })
-  const toOptions = (arr) => arr.map(toOption)
+  const toOptions = (arr = []) => arr.map(toOption)
 
   return (
     <div className="left-panel">
-      <h1>AI Image Prompt Generator</h1>
+      <h1>{t('leftPanel.title')}</h1>
 
-      {/* Main Description */}
       <div className="form-section">
-        <label>Main Description</label>
+        <FieldLabel
+          id={fieldId('main-description')}
+          label={t('leftPanel.sections.mainDescription.title')}
+          helper={t('leftPanel.sections.mainDescription.helper')}
+        />
         <textarea
+          id={fieldId('main-description')}
           value={promptData.mainDescription}
           onChange={(e) => updatePromptData('mainDescription', e.target.value)}
-          placeholder="Describe the image you want to generate..."
+          placeholder={getPlaceholder('mainDescription')}
           rows="2"
         />
       </div>
 
-      {/* Subject Details */}
       <div className="form-section">
-        <h2>Subject Details</h2>
+        <h2>{t('leftPanel.sections.subject.title')}</h2>
 
         <div className="form-group">
-          <label>Gender</label>
+          <FieldLabel
+            id={fieldId('subject-gender')}
+            label={t('leftPanel.sections.subject.fields.gender.label')}
+            helper={t('leftPanel.sections.subject.fields.gender.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('subject-gender')}
             value={promptData.subject.gender ? toOption(promptData.subject.gender) : null}
             onChange={(option) => updatePromptData('subject.gender', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('gender', value)
+              updatePromptData('subject.gender', value)
+            }}
             options={toOptions(dropdownOptions.gender)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Age</label>
+          <FieldLabel
+            id={fieldId('subject-age')}
+            label={t('leftPanel.sections.subject.fields.age.label')}
+            helper={t('leftPanel.sections.subject.fields.age.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('subject-age')}
             value={promptData.subject.age ? toOption(promptData.subject.age) : null}
             onChange={(option) => updatePromptData('subject.age', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('age', value)
+              updatePromptData('subject.age', value)
+            }}
             options={toOptions(dropdownOptions.age)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Pose</label>
+          <FieldLabel
+            id={fieldId('subject-pose')}
+            label={t('leftPanel.sections.subject.fields.pose.label')}
+            helper={t('leftPanel.sections.subject.fields.pose.helper')}
+          />
           <textarea
+            id={fieldId('subject-pose')}
             value={promptData.subject.pose}
             onChange={(e) => updatePromptData('subject.pose', e.target.value)}
-            placeholder="Describe the pose..."
+            placeholder={getPlaceholder('subjectPose')}
             rows="2"
           />
         </div>
 
         <div className="form-group">
-          <label>Expression</label>
+          <FieldLabel
+            id={fieldId('subject-expression')}
+            label={t('leftPanel.sections.subject.fields.expression.label')}
+            helper={t('leftPanel.sections.subject.fields.expression.helper')}
+          />
           <input
+            id={fieldId('subject-expression')}
             type="text"
             value={promptData.subject.expression}
             onChange={(e) => updatePromptData('subject.expression', e.target.value)}
-            placeholder="e.g., neutral, confident gaze"
+            placeholder={getPlaceholder('subjectExpression')}
           />
         </div>
 
         <div className="form-group">
-          <label>Shot Type</label>
+          <FieldLabel
+            id={fieldId('subject-shot-type')}
+            label={t('leftPanel.sections.subject.fields.shotType.label')}
+            helper={t('leftPanel.sections.subject.fields.shotType.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('subject-shot-type')}
             value={promptData.subject.shotType ? toOption(promptData.subject.shotType) : null}
             onChange={(option) => updatePromptData('subject.shotType', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('shotType', value)
+              updatePromptData('subject.shotType', value)
+            }}
             options={toOptions(dropdownOptions.shotType)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Composition</label>
+          <FieldLabel
+            id={fieldId('subject-composition')}
+            label={t('leftPanel.sections.subject.fields.composition.label')}
+            helper={t('leftPanel.sections.subject.fields.composition.helper')}
+          />
           <textarea
+            id={fieldId('subject-composition')}
             value={promptData.subject.composition}
             onChange={(e) => updatePromptData('subject.composition', e.target.value)}
-            placeholder="Describe composition..."
+            placeholder={getPlaceholder('subjectComposition')}
             rows="2"
           />
         </div>
 
-        <h3>Clothing</h3>
+        <h3>{t('leftPanel.sections.subject.clothingTitle')}</h3>
+        <SectionHelper text={t('leftPanel.sections.subject.clothingHelper')} />
+
         <div className="form-group">
-          <label>Top</label>
+          <FieldLabel
+            id={fieldId('clothing-top')}
+            label={t('leftPanel.sections.subject.fields.clothingTop.label')}
+            helper={t('leftPanel.sections.subject.fields.clothingTop.helper')}
+          />
           <input
+            id={fieldId('clothing-top')}
             type="text"
             value={promptData.subject.clothing.top}
             onChange={(e) => updatePromptData('subject.clothing.top', e.target.value)}
-            placeholder="e.g., black winter jacket"
+            placeholder={getPlaceholder('clothingTop')}
           />
         </div>
         <div className="form-group">
-          <label>Bottom</label>
+          <FieldLabel
+            id={fieldId('clothing-bottom')}
+            label={t('leftPanel.sections.subject.fields.clothingBottom.label')}
+            helper={t('leftPanel.sections.subject.fields.clothingBottom.helper')}
+          />
           <input
+            id={fieldId('clothing-bottom')}
             type="text"
             value={promptData.subject.clothing.bottom}
             onChange={(e) => updatePromptData('subject.clothing.bottom', e.target.value)}
-            placeholder="e.g., black cargo pants"
+            placeholder={getPlaceholder('clothingBottom')}
           />
         </div>
         <div className="form-group">
-          <label>Footwear</label>
+          <FieldLabel
+            id={fieldId('clothing-footwear')}
+            label={t('leftPanel.sections.subject.fields.clothingFootwear.label')}
+            helper={t('leftPanel.sections.subject.fields.clothingFootwear.helper')}
+          />
           <input
+            id={fieldId('clothing-footwear')}
             type="text"
             value={promptData.subject.clothing.footwear}
             onChange={(e) => updatePromptData('subject.clothing.footwear', e.target.value)}
-            placeholder="e.g., black boots"
+            placeholder={getPlaceholder('clothingFootwear')}
           />
         </div>
       </div>
 
-      {/* Environment */}
       <div className="form-section">
-        <h2>Environment</h2>
+        <h2>{t('leftPanel.sections.environment.title')}</h2>
 
         <div className="form-group">
-          <label>Setting</label>
+          <FieldLabel
+            id={fieldId('environment-setting')}
+            label={t('leftPanel.sections.environment.fields.setting.label')}
+            helper={t('leftPanel.sections.environment.fields.setting.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('environment-setting')}
             value={promptData.environment.setting ? toOption(promptData.environment.setting) : null}
             onChange={(option) => updatePromptData('environment.setting', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('setting', value)
+              updatePromptData('environment.setting', value)
+            }}
             options={toOptions(dropdownOptions.setting)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Atmosphere</label>
+          <FieldLabel
+            id={fieldId('environment-atmosphere')}
+            label={t('leftPanel.sections.environment.fields.atmosphere.label')}
+            helper={t('leftPanel.sections.environment.fields.atmosphere.helper')}
+          />
           <input
+            id={fieldId('environment-atmosphere')}
             type="text"
             value={promptData.environment.atmosphere}
             onChange={(e) => updatePromptData('environment.atmosphere', e.target.value)}
-            placeholder="e.g., cinematic, moody, minimalist"
+            placeholder={getPlaceholder('environmentAtmosphere')}
           />
         </div>
 
         <div className="form-group">
-          <label>Studio/Background Color</label>
+          <FieldLabel
+            id={fieldId('environment-studio-color')}
+            label={t('leftPanel.sections.environment.fields.studioColor.label')}
+            helper={t('leftPanel.sections.environment.fields.studioColor.helper')}
+          />
           <input
+            id={fieldId('environment-studio-color')}
             type="text"
             value={promptData.environment.studioColor}
             onChange={(e) => updatePromptData('environment.studioColor', e.target.value)}
-            placeholder="e.g., black, white, grey"
+            placeholder={getPlaceholder('environmentStudioColor')}
           />
         </div>
 
         <div className="form-group">
-          <label>Floor Material</label>
+          <FieldLabel
+            id={fieldId('environment-floor')}
+            label={t('leftPanel.sections.environment.fields.floorMaterial.label')}
+            helper={t('leftPanel.sections.environment.fields.floorMaterial.helper')}
+          />
           <input
+            id={fieldId('environment-floor')}
             type="text"
             value={promptData.environment.floorMaterial}
             onChange={(e) => updatePromptData('environment.floorMaterial', e.target.value)}
-            placeholder="e.g., dark matte concrete"
+            placeholder={getPlaceholder('environmentFloorMaterial')}
           />
         </div>
       </div>
 
-      {/* Camera Settings */}
       <div className="form-section">
-        <h2>Camera Settings</h2>
+        <h2>{t('leftPanel.sections.camera.title')}</h2>
 
         <div className="form-group">
-          <label>Lens Type</label>
+          <FieldLabel
+            id={fieldId('camera-lens-type')}
+            label={t('leftPanel.sections.camera.fields.lensType.label')}
+            helper={t('leftPanel.sections.camera.fields.lensType.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('camera-lens-type')}
             value={promptData.camera.lensType ? toOption(promptData.camera.lensType) : null}
             onChange={(option) => updatePromptData('camera.lensType', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('lensType', value)
+              updatePromptData('camera.lensType', value)
+            }}
             options={toOptions(dropdownOptions.lensType)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Aperture</label>
+          <FieldLabel
+            id={fieldId('camera-aperture')}
+            label={t('leftPanel.sections.camera.fields.aperture.label')}
+            helper={t('leftPanel.sections.camera.fields.aperture.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('camera-aperture')}
             value={promptData.camera.aperture ? toOption(promptData.camera.aperture) : null}
             onChange={(option) => updatePromptData('camera.aperture', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('aperture', value)
+              updatePromptData('camera.aperture', value)
+            }}
             options={toOptions(dropdownOptions.aperture)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Film Stock / Color Profile</label>
+          <FieldLabel
+            id={fieldId('camera-film-stock')}
+            label={t('leftPanel.sections.camera.fields.filmStock.label')}
+            helper={t('leftPanel.sections.camera.fields.filmStock.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('camera-film-stock')}
             value={promptData.camera.filmStock ? toOption(promptData.camera.filmStock) : null}
             onChange={(option) => updatePromptData('camera.filmStock', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('filmStock', value)
+              updatePromptData('camera.filmStock', value)
+            }}
             options={toOptions(dropdownOptions.filmStock)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>ISO</label>
+          <FieldLabel
+            id={fieldId('camera-iso')}
+            label={t('leftPanel.sections.camera.fields.iso.label')}
+            helper={t('leftPanel.sections.camera.fields.iso.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('camera-iso')}
             value={promptData.camera.iso ? toOption(promptData.camera.iso) : null}
             onChange={(option) => updatePromptData('camera.iso', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('iso', value)
+              updatePromptData('camera.iso', value)
+            }}
             options={toOptions(dropdownOptions.iso)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Shutter Speed</label>
+          <FieldLabel
+            id={fieldId('camera-shutter-speed')}
+            label={t('leftPanel.sections.camera.fields.shutterSpeed.label')}
+            helper={t('leftPanel.sections.camera.fields.shutterSpeed.helper')}
+          />
           <input
+            id={fieldId('camera-shutter-speed')}
             type="text"
             value={promptData.camera.shutterSpeed}
             onChange={(e) => updatePromptData('camera.shutterSpeed', e.target.value)}
-            placeholder="e.g., 1/125s"
+            placeholder={getPlaceholder('cameraShutterSpeed')}
           />
         </div>
 
         <div className="form-group">
-          <label>Focus Point</label>
+          <FieldLabel
+            id={fieldId('camera-focus-point')}
+            label={t('leftPanel.sections.camera.fields.focusPoint.label')}
+            helper={t('leftPanel.sections.camera.fields.focusPoint.helper')}
+          />
           <input
+            id={fieldId('camera-focus-point')}
             type="text"
             value={promptData.camera.focusPoint}
             onChange={(e) => updatePromptData('camera.focusPoint', e.target.value)}
-            placeholder="e.g., subject's face"
+            placeholder={getPlaceholder('cameraFocusPoint')}
           />
         </div>
       </div>
 
-      {/* Lighting Setup */}
       <div className="form-section">
-        <h2>Lighting Setup</h2>
+        <h2>{t('leftPanel.sections.lighting.title')}</h2>
+        <SectionHelper text={t('leftPanel.sections.lighting.helper')} />
 
         {['keyLight', 'fillLight', 'rimLight', 'backgroundLight'].map(lightType => (
           <div key={lightType} className="lighting-group">
             <div className="form-group">
-              <label className="checkbox-label">
+              <label className="checkbox-label" htmlFor={fieldId(`${lightType}-toggle`)}>
                 <input
+                  id={fieldId(`${lightType}-toggle`)}
                   type="checkbox"
                   checked={lightingEnabled[lightType]}
                   onChange={() => toggleLighting(lightType)}
                 />
-                {lightType.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                {t(`leftPanel.sections.lighting.switches.${lightType}`)}
               </label>
             </div>
             {lightingEnabled[lightType] && (
               <div className="light-details">
-                <input
-                  type="text"
-                  value={promptData.lighting[lightType]?.type || ''}
-                  onChange={(e) => {
-                    const updatedLight = { ...promptData.lighting[lightType], type: e.target.value }
-                    updatePromptData(`lighting.${lightType}`, updatedLight)
-                  }}
-                  placeholder="Type (e.g., large softbox)"
-                />
-                <input
-                  type="text"
-                  value={promptData.lighting[lightType]?.position || ''}
-                  onChange={(e) => {
-                    const updatedLight = { ...promptData.lighting[lightType], position: e.target.value }
-                    updatePromptData(`lighting.${lightType}`, updatedLight)
-                  }}
-                  placeholder="Position"
-                />
-                <input
-                  type="text"
-                  value={promptData.lighting[lightType]?.intensity || ''}
-                  onChange={(e) => {
-                    const updatedLight = { ...promptData.lighting[lightType], intensity: e.target.value }
-                    updatePromptData(`lighting.${lightType}`, updatedLight)
-                  }}
-                  placeholder="Intensity"
-                />
+                <div className="form-group">
+                  <FieldLabel
+                    id={fieldId(`${lightType}-type`)}
+                    label={t('leftPanel.sections.lighting.fields.type.label')}
+                    helper={t('leftPanel.sections.lighting.fields.type.helper')}
+                  />
+                  <input
+                    id={fieldId(`${lightType}-type`)}
+                    type="text"
+                    value={promptData.lighting[lightType]?.type || ''}
+                    onChange={(e) => {
+                      const updatedLight = { ...(promptData.lighting[lightType] ?? {}), type: e.target.value }
+                      updatePromptData(`lighting.${lightType}`, updatedLight)
+                    }}
+                    placeholder={getPlaceholder('lightingType')}
+                  />
+                </div>
+                <div className="form-group">
+                  <FieldLabel
+                    id={fieldId(`${lightType}-position`)}
+                    label={t('leftPanel.sections.lighting.fields.position.label')}
+                    helper={t('leftPanel.sections.lighting.fields.position.helper')}
+                  />
+                  <input
+                    id={fieldId(`${lightType}-position`)}
+                    type="text"
+                    value={promptData.lighting[lightType]?.position || ''}
+                    onChange={(e) => {
+                      const updatedLight = { ...(promptData.lighting[lightType] ?? {}), position: e.target.value }
+                      updatePromptData(`lighting.${lightType}`, updatedLight)
+                    }}
+                    placeholder={getPlaceholder('lightingPosition')}
+                  />
+                </div>
+                <div className="form-group">
+                  <FieldLabel
+                    id={fieldId(`${lightType}-intensity`)}
+                    label={t('leftPanel.sections.lighting.fields.intensity.label')}
+                    helper={t('leftPanel.sections.lighting.fields.intensity.helper')}
+                  />
+                  <input
+                    id={fieldId(`${lightType}-intensity`)}
+                    type="text"
+                    value={promptData.lighting[lightType]?.intensity || ''}
+                    onChange={(e) => {
+                      const updatedLight = { ...(promptData.lighting[lightType] ?? {}), intensity: e.target.value }
+                      updatePromptData(`lighting.${lightType}`, updatedLight)
+                    }}
+                    placeholder={getPlaceholder('lightingIntensity')}
+                  />
+                </div>
               </div>
             )}
           </div>
         ))}
       </div>
 
-      {/* Style */}
       <div className="form-section">
-        <h2>Style</h2>
+        <h2>{t('leftPanel.sections.style.title')}</h2>
 
         <div className="form-group">
-          <label>Tone</label>
+          <FieldLabel
+            id={fieldId('style-tone')}
+            label={t('leftPanel.sections.style.fields.tone.label')}
+            helper={t('leftPanel.sections.style.fields.tone.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('style-tone')}
             value={promptData.style.tone ? toOption(promptData.style.tone) : null}
             onChange={(option) => updatePromptData('style.tone', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('tone', value)
+              updatePromptData('style.tone', value)
+            }}
             options={toOptions(dropdownOptions.tone)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Aesthetic (Multiple)</label>
+          <FieldLabel
+            id={fieldId('style-aesthetic')}
+            label={t('leftPanel.sections.style.fields.aesthetic.label')}
+            helper={t('leftPanel.sections.style.fields.aesthetic.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('style-aesthetic')}
             isMulti
             value={toOptions(promptData.style.aesthetic)}
             onChange={(options) => updatePromptData('style.aesthetic', options ? options.map(o => o.value) : [])}
+            onCreateOption={(value) => {
+              addCustomOption('aesthetic', value)
+              const nextValues = [...promptData.style.aesthetic, value]
+              const uniqueValues = Array.from(new Set(nextValues))
+              updatePromptData('style.aesthetic', uniqueValues)
+            }}
             options={toOptions(dropdownOptions.aesthetic)}
             styles={customStyles}
-            placeholder="Select or type multiple..."
+            placeholder={selectMultiPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Mood</label>
+          <FieldLabel
+            id={fieldId('style-mood')}
+            label={t('leftPanel.sections.style.fields.mood.label')}
+            helper={t('leftPanel.sections.style.fields.mood.helper')}
+          />
           <input
+            id={fieldId('style-mood')}
             type="text"
             value={promptData.style.mood}
             onChange={(e) => updatePromptData('style.mood', e.target.value)}
-            placeholder="e.g., modern, minimalist, confident"
+            placeholder={getPlaceholder('styleMood')}
           />
         </div>
       </div>
 
-      {/* Output Preferences */}
       <div className="form-section">
-        <h2>Output Preferences</h2>
+        <h2>{t('leftPanel.sections.output.title')}</h2>
 
         <div className="form-group">
-          <label>Resolution</label>
+          <FieldLabel
+            id={fieldId('output-resolution')}
+            label={t('leftPanel.sections.output.fields.resolution.label')}
+            helper={t('leftPanel.sections.output.fields.resolution.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('output-resolution')}
             value={promptData.output.resolution ? toOption(promptData.output.resolution) : null}
             onChange={(option) => updatePromptData('output.resolution', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('resolution', value)
+              updatePromptData('output.resolution', value)
+            }}
             options={toOptions(dropdownOptions.resolution)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
 
         <div className="form-group">
-          <label>Aspect Ratio</label>
+          <FieldLabel
+            id={fieldId('output-aspect-ratio')}
+            label={t('leftPanel.sections.output.fields.aspectRatio.label')}
+            helper={t('leftPanel.sections.output.fields.aspectRatio.helper')}
+          />
           <CreatableSelect
+            inputId={fieldId('output-aspect-ratio')}
             value={promptData.output.aspectRatio ? toOption(promptData.output.aspectRatio) : null}
             onChange={(option) => updatePromptData('output.aspectRatio', option ? option.value : '')}
+            onCreateOption={(value) => {
+              addCustomOption('aspectRatio', value)
+              updatePromptData('output.aspectRatio', value)
+            }}
             options={toOptions(dropdownOptions.aspectRatio)}
             styles={customStyles}
             isClearable
-            placeholder="Select or type..."
+            placeholder={selectPlaceholder}
           />
         </div>
       </div>
 
-      {/* Negative Prompt */}
       <div className="form-section">
-        <h2>Negative Prompt</h2>
+        <h2>{t('leftPanel.sections.negativePrompt.title')}</h2>
 
         <div className="form-group">
-          <label>Exclude Visuals (comma-separated)</label>
+          <FieldLabel
+            id={fieldId('negative-visuals')}
+            label={t('leftPanel.sections.negativePrompt.fields.excludeVisuals.label')}
+            helper={t('leftPanel.sections.negativePrompt.fields.excludeVisuals.helper')}
+          />
           <textarea
+            id={fieldId('negative-visuals')}
             value={promptData.negativePrompt.excludeVisuals.join(', ')}
             onChange={(e) => {
               const values = e.target.value.split(',').map(v => v.trim()).filter(v => v)
               updatePromptData('negativePrompt.excludeVisuals', values)
             }}
-            placeholder="e.g., distorted features, extra limbs, blurry"
+            placeholder={getPlaceholder('negativeVisuals')}
             rows="2"
           />
         </div>
 
         <div className="form-group">
-          <label>Exclude Styles (comma-separated)</label>
+          <FieldLabel
+            id={fieldId('negative-styles')}
+            label={t('leftPanel.sections.negativePrompt.fields.excludeStyles.label')}
+            helper={t('leftPanel.sections.negativePrompt.fields.excludeStyles.helper')}
+          />
           <textarea
+            id={fieldId('negative-styles')}
             value={promptData.negativePrompt.excludeStyles.join(', ')}
             onChange={(e) => {
               const values = e.target.value.split(',').map(v => v.trim()).filter(v => v)
               updatePromptData('negativePrompt.excludeStyles', values)
             }}
-            placeholder="e.g., illustration, anime, cartoon"
+            placeholder={getPlaceholder('negativeStyles')}
             rows="2"
           />
         </div>
