@@ -1,0 +1,84 @@
+{
+  "gender": [
+    "female",
+    "male",
+    "non-binary"
+  ],
+  "age": [
+    "child",
+    "teenager",
+    "young adult",
+    "middle-aged",
+    "elderly"
+  ],
+  "shotType": [
+    "full-body",
+    "portrait",
+    "close-up",
+    "medium shot",
+    "wide shot"
+  ],
+  "setting": [
+    "indoor photo studio",
+    "outdoor",
+    "urban",
+    "nature",
+    "beach",
+    "forest"
+  ],
+  "lensType": [
+    "35mm prime lens",
+    "50mm prime lens",
+    "85mm prime lens",
+    "24-70mm zoom lens",
+    "wide-angle lens",
+    "telephoto lens"
+  ],
+  "aperture": [
+    "f/1.4",
+    "f/1.8",
+    "f/2.8",
+    "f/4",
+    "f/5.6",
+    "f/8"
+  ],
+  "filmStock": [
+    "Kodak Portra 400",
+    "Kodak Portra 800",
+    "Fujifilm Pro 400H",
+    "Cinestill 800T",
+    "Ilford HP5"
+  ],
+  "iso": [
+    "100",
+    "200",
+    "400",
+    "800",
+    "1600"
+  ],
+  "tone": [
+    "realistic film photography",
+    "digital photography",
+    "vintage",
+    "modern"
+  ],
+  "aesthetic": [
+    "cinematic fashion editorial",
+    "documentary",
+    "fine art",
+    "commercial",
+    "street photography"
+  ],
+  "resolution": [
+    "4K (3840x2160)",
+    "8K (7680x4320)",
+    "1080p (1920x1080)"
+  ],
+  "aspectRatio": [
+    "16:9",
+    "3:4",
+    "1:1",
+    "9:16",
+    "21:9"
+  ]
+}

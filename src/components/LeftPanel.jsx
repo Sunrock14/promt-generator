@@ -18,8 +18,8 @@ const SectionHelper = ({ text }) => (
 const fieldId = (name) => `field-${name}`
 
 const LeftPanel = ({ promptData, updatePromptData, setJsonOutput }) => {
-  const { dropdownOptions, addCustomOption } = useDropdownOptions()
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
+  const { dropdownOptions, addCustomOption } = useDropdownOptions(locale)
   const selectPlaceholder = t('common.placeholders.selectOrType')
   const selectMultiPlaceholder = t('common.placeholders.selectOrTypeMulti')
   const getPlaceholder = (key) => t(`leftPanel.placeholders.${key}`)

@@ -1,7 +1,31 @@
 import { useEffect, useMemo, useState } from 'react'
 import { dropdownSeedOptions } from '../datas'
+import { defaultLocale } from '../i18n/translations'
 
 const STORAGE_KEY = 'promptDropdownCustomOptions'
+
+const mergeOptions = (base = [], custom = [], localeCode = 'en') => {
+  return [...base, ...custom].reduce((list, option) => {
+    const trimmed = option.trim()
+    if (!trimmed) return list
+    const exists = list.some(item => item.toLocaleLowerCase(localeCode) === trimmed.toLocaleLowerCase(localeCode))
+    if (!exists) list.push(trimmed)
+    return list
+  }, [])
+}
+
+const normalizeStoredShape = (data) => {
+  if (!data || typeof data !== 'object') return {}
+
+  const values = Object.values(data)
+  const looksLikeLegacyShape = values.some(value => Array.isArray(value))
+
+  if (looksLikeLegacyShape) {
+    return { [defaultLocale]: data }
+  }
+
+  return data
+}
 
 const readStoredOptions = () => {
   if (typeof window === 'undefined') {
@@ -10,24 +34,18 @@ const readStoredOptions = () => {
 
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    return raw ? JSON.parse(raw) : {}
+    if (!raw) return {}
+    const parsed = JSON.parse(raw)
+    return normalizeStoredShape(parsed)
   } catch (error) {
     console.warn('Failed to parse stored dropdown options:', error)
     return {}
   }
 }
 
-const mergeOptions = (base = [], custom = []) => {
-  return [...base, ...custom].reduce((list, option) => {
-    const trimmed = option.trim()
-    if (!trimmed) return list
-    const exists = list.some(item => item.toLowerCase() === trimmed.toLowerCase())
-    if (!exists) list.push(trimmed)
-    return list
-  }, [])
-}
+const getSeedOptions = (locale) => dropdownSeedOptions[locale] ?? dropdownSeedOptions[defaultLocale] ?? {}
 
-export const useDropdownOptions = () => {
+export const useDropdownOptions = (locale = defaultLocale) => {
   const [customOptions, setCustomOptions] = useState(() => readStoredOptions())
 
   useEffect(() => {
@@ -36,28 +54,48 @@ export const useDropdownOptions = () => {
   }, [customOptions])
 
   const dropdownOptions = useMemo(() => {
-    return Object.entries(dropdownSeedOptions).reduce((acc, [key, base]) => {
-      acc[key] = mergeOptions(base, customOptions[key])
-      return acc
-    }, {})
-  }, [customOptions])
+    const fallbackBase = getSeedOptions(defaultLocale)
+    const activeBase = getSeedOptions(locale)
+    const keys = new Set([...Object.keys(fallbackBase), ...Object.keys(activeBase)])
+
+    const result = {}
+
+    keys.forEach(key => {
+      const baseList = activeBase[key] ?? fallbackBase[key] ?? []
+      const customList = customOptions[locale]?.[key] ?? []
+      result[key] = mergeOptions(baseList, customList, locale)
+    })
+
+    return result
+  }, [locale, customOptions])
 
   const addCustomOption = (field, option) => {
     const sanitized = option.trim()
     if (!sanitized) return
 
-    setCustomOptions(prev => {
-      const existing = prev[field] ?? []
-      const existsInCustom = existing.some(item => item.toLowerCase() === sanitized.toLowerCase())
-      const existsInSeed = (dropdownSeedOptions[field] ?? []).some(item => item.toLowerCase() === sanitized.toLowerCase())
+    const normalizedValue = sanitized.toLocaleLowerCase(locale)
 
-      if (existsInCustom || existsInSeed) {
+    setCustomOptions(prev => {
+      const prevForLocale = prev[locale] ?? {}
+      const customList = prevForLocale[field] ?? []
+      const activeBase = getSeedOptions(locale)[field] ?? []
+      const fallbackBase = getSeedOptions(defaultLocale)[field] ?? []
+
+      const optionExists =
+        customList.some(item => item.toLocaleLowerCase(locale) === normalizedValue) ||
+        activeBase.some(item => item.toLocaleLowerCase(locale) === normalizedValue) ||
+        fallbackBase.some(item => item.toLocaleLowerCase(locale) === normalizedValue)
+
+      if (optionExists) {
         return prev
       }
 
       return {
         ...prev,
-        [field]: [...existing, sanitized]
+        [locale]: {
+          ...prevForLocale,
+          [field]: [...customList, sanitized]
+        }
       }
     })
   }

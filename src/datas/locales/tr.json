@@ -1,0 +1,84 @@
+{
+  "gender": [
+    "kadın",
+    "erkek",
+    "non-binary"
+  ],
+  "age": [
+    "çocuk",
+    "ergen",
+    "genç yetişkin",
+    "orta yaşlı",
+    "yaşlı"
+  ],
+  "shotType": [
+    "tam boy",
+    "portre",
+    "yakın plan",
+    "bel plan",
+    "geniş plan"
+  ],
+  "setting": [
+    "iç mekan fotoğraf stüdyosu",
+    "dış mekan",
+    "kentsel",
+    "doğa",
+    "plaj",
+    "orman"
+  ],
+  "lensType": [
+    "35mm sabit lens",
+    "50mm sabit lens",
+    "85mm sabit lens",
+    "24-70mm zoom lens",
+    "geniş açı lens",
+    "telefoto lens"
+  ],
+  "aperture": [
+    "f/1.4",
+    "f/1.8",
+    "f/2.8",
+    "f/4",
+    "f/5.6",
+    "f/8"
+  ],
+  "filmStock": [
+    "Kodak Portra 400",
+    "Kodak Portra 800",
+    "Fujifilm Pro 400H",
+    "Cinestill 800T",
+    "Ilford HP5"
+  ],
+  "iso": [
+    "100",
+    "200",
+    "400",
+    "800",
+    "1600"
+  ],
+  "tone": [
+    "gerçekçi film fotoğrafçılığı",
+    "dijital fotoğrafçılık",
+    "vintage",
+    "modern"
+  ],
+  "aesthetic": [
+    "sinematik moda editoryali",
+    "belgesel",
+    "güzel sanat",
+    "ticari",
+    "sokak fotoğrafçılığı"
+  ],
+  "resolution": [
+    "4K (3840x2160)",
+    "8K (7680x4320)",
+    "1080p (1920x1080)"
+  ],
+  "aspectRatio": [
+    "16:9",
+    "3:4",
+    "1:1",
+    "9:16",
+    "21:9"
+  ]
+}
