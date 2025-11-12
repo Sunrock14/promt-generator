@@ -234,6 +234,7 @@ export const translations = {
       filterLabel: 'Odağa göre filtrele',
       tagAll: 'Tümü',
       emptyState: 'Filtrelere uyan prompt bulunamadı. Aramayı genişletmeyi deneyin.',
+      listHeading: 'Tüm promptlar',
       detail: {
         galleryTitle: 'Örnek çıktılar',
         promptTitle: 'Prompt metni',
@@ -242,7 +243,14 @@ export const translations = {
         tagsTitle: 'Odak etiketleri',
         copyPrompt: 'Promptu kopyala',
         copied: 'Kopyalandı!',
-        copyFailed: 'Kopyalanamadı'
+        copyFailed: 'Kopyalanamadı',
+        jsonTitle: 'JSON çıktısı',
+        copyJson: 'JSON kopyala',
+        jsonCopied: 'JSON kopyalandı!',
+        jsonCopyFailed: 'JSON kopyalanamadı',
+        labels: {
+          excludeStyles: 'Kaçınılacak stiller'
+        }
       },
       detailLabels: {
         shotType: 'Çekim tipi',
@@ -255,7 +263,9 @@ export const translations = {
         shutterSpeed: 'Enstantane',
         lighting: 'Işık düzeni',
         colorPalette: 'Renk paleti',
-        output: 'Çıktı notları'
+        resolution: 'Çözünürlük',
+        aspectRatio: 'En/Boy oranı',
+        outputNotes: 'Çıktı notları'
       }
     }
   },
@@ -495,6 +505,7 @@ export const translations = {
       filterLabel: 'Filter by focus',
       tagAll: 'All',
       emptyState: 'No prompts match these filters yet. Try widening your search.',
+      listHeading: 'All prompts',
       detail: {
         galleryTitle: 'Sample outputs',
         promptTitle: 'Prompt text',
@@ -503,7 +514,14 @@ export const translations = {
         tagsTitle: 'Focus tags',
         copyPrompt: 'Copy prompt',
         copied: 'Copied!',
-        copyFailed: 'Copy failed'
+        copyFailed: 'Copy failed',
+        jsonTitle: 'Prompt JSON',
+        copyJson: 'Copy JSON',
+        jsonCopied: 'JSON copied!',
+        jsonCopyFailed: 'Copy failed',
+        labels: {
+          excludeStyles: 'Styles to avoid'
+        }
       },
       detailLabels: {
         shotType: 'Shot type',
@@ -516,7 +534,9 @@ export const translations = {
         shutterSpeed: 'Shutter speed',
         lighting: 'Lighting',
         colorPalette: 'Color palette',
-        output: 'Output notes'
+        resolution: 'Resolution',
+        aspectRatio: 'Aspect ratio',
+        outputNotes: 'Output notes'
       }
     }
   }
