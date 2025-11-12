@@ -4,22 +4,30 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background: #050507;
 }
 
 .app-shell {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  background: #09090b;
+  color: #e0e0e0;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  width: 100%;
+}
+
+.app-main.generator-view {
   background: #111;
 }
 
-.app-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 0.5rem 1.5rem;
-  background: #111;
-  border-bottom: 1px solid #2f2f2f;
+.app-main.examples-view {
+  background: #08080d;
 }
 
 .app-container {

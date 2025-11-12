@@ -1,6 +1,14 @@
 export const translations = {
   tr: {
     common: {
+      brandTitle: 'Prompt Studio',
+      brandSubtitle: 'Görsel üretim araçları',
+      nav: {
+        label: 'Ana menü',
+        generator: 'Prompt Üretici',
+        examples: 'Örnek Promptlar',
+        githubLabel: 'GitHub Repo'
+      },
       languageLabel: 'Dil',
       languages: {
         tr: 'Türkçe',
@@ -216,10 +224,51 @@ export const translations = {
         copied: 'Kopyalandı!',
         failed: 'Kopyalanamadı'
       }
+    },
+    examplesPage: {
+      heading: 'Örnek Prompt Kütüphanesi',
+      description: 'Farklı ışık düzenleri, türler ve çıktı hedefleri için hazırlanmış promptları inceleyin. Her kartı tıklayarak tüm tarifini görün.',
+      totalLabel: '{{count}} hazır prompt',
+      searchLabel: 'Hızlı arama',
+      searchPlaceholder: 'Tarz, ışık, ekipman ara...',
+      filterLabel: 'Odağa göre filtrele',
+      tagAll: 'Tümü',
+      emptyState: 'Filtrelere uyan prompt bulunamadı. Aramayı genişletmeyi deneyin.',
+      detail: {
+        galleryTitle: 'Örnek çıktılar',
+        promptTitle: 'Prompt metni',
+        negativeTitle: 'Negatif prompt',
+        metaTitle: 'Kamera & ışık tarifesi',
+        tagsTitle: 'Odak etiketleri',
+        copyPrompt: 'Promptu kopyala',
+        copied: 'Kopyalandı!',
+        copyFailed: 'Kopyalanamadı'
+      },
+      detailLabels: {
+        shotType: 'Çekim tipi',
+        setting: 'Mekan',
+        tone: 'Ton',
+        cameraBody: 'Kamera gövdesi',
+        lens: 'Lens',
+        aperture: 'Diyafram',
+        iso: 'ISO',
+        shutterSpeed: 'Enstantane',
+        lighting: 'Işık düzeni',
+        colorPalette: 'Renk paleti',
+        output: 'Çıktı notları'
+      }
     }
   },
   en: {
     common: {
+      brandTitle: 'Prompt Studio',
+      brandSubtitle: 'Visual creation toolkit',
+      nav: {
+        label: 'Primary navigation',
+        generator: 'Prompt Builder',
+        examples: 'Example Prompts',
+        githubLabel: 'GitHub Repo'
+      },
       languageLabel: 'Language',
       languages: {
         tr: 'Turkish',
@@ -434,6 +483,40 @@ export const translations = {
       notifications: {
         copied: 'Copied!',
         failed: 'Failed to copy'
+      }
+    },
+    examplesPage: {
+      heading: 'Example Prompt Library',
+      description:
+        'Browse ready-to-use prompts crafted for different lighting setups, genres, and delivery formats. Click any card to inspect the full recipe.',
+      totalLabel: '{{count}} curated prompts',
+      searchLabel: 'Quick search',
+      searchPlaceholder: 'Search by genre, lighting, gear...',
+      filterLabel: 'Filter by focus',
+      tagAll: 'All',
+      emptyState: 'No prompts match these filters yet. Try widening your search.',
+      detail: {
+        galleryTitle: 'Sample outputs',
+        promptTitle: 'Prompt text',
+        negativeTitle: 'Negative prompt',
+        metaTitle: 'Camera & lighting recipe',
+        tagsTitle: 'Focus tags',
+        copyPrompt: 'Copy prompt',
+        copied: 'Copied!',
+        copyFailed: 'Copy failed'
+      },
+      detailLabels: {
+        shotType: 'Shot type',
+        setting: 'Setting',
+        tone: 'Tone',
+        cameraBody: 'Camera body',
+        lens: 'Lens',
+        aperture: 'Aperture',
+        iso: 'ISO',
+        shutterSpeed: 'Shutter speed',
+        lighting: 'Lighting',
+        colorPalette: 'Color palette',
+        output: 'Output notes'
       }
     }
   }

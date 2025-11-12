@@ -16,7 +16,11 @@
     "portre",
     "yakın plan",
     "bel plan",
-    "geniş plan"
+    "geniş plan",
+    "baş portresi",
+    "üç çeyrek plan",
+    "havadan perspektif",
+    "makro detay"
   ],
   "setting": [
     "iç mekan fotoğraf stüdyosu",
@@ -24,7 +28,12 @@
     "kentsel",
     "doğa",
     "plaj",
-    "orman"
+    "orman",
+    "minimalist loft stüdyo",
+    "gece şehir silüeti",
+    "çöl kumulları",
+    "karlı dağ zirvesi",
+    "fütüristik sci-fi seti"
   ],
   "lensType": [
     "35mm sabit lens",
@@ -32,7 +41,10 @@
     "85mm sabit lens",
     "24-70mm zoom lens",
     "geniş açı lens",
-    "telefoto lens"
+    "telefoto lens",
+    "70-200mm telefoto zoom",
+    "makro lens",
+    "tilt-shift lens"
   ],
   "aperture": [
     "f/1.4",
@@ -40,27 +52,37 @@
     "f/2.8",
     "f/4",
     "f/5.6",
-    "f/8"
+    "f/8",
+    "f/11",
+    "f/16"
   ],
   "filmStock": [
     "Kodak Portra 400",
     "Kodak Portra 800",
     "Fujifilm Pro 400H",
     "Cinestill 800T",
-    "Ilford HP5"
+    "Ilford HP5",
+    "Kodak Ektar 100",
+    "Fujifilm Velvia 50"
   ],
   "iso": [
     "100",
     "200",
     "400",
     "800",
-    "1600"
+    "1600",
+    "3200",
+    "6400"
   ],
   "tone": [
     "gerçekçi film fotoğrafçılığı",
     "dijital fotoğrafçılık",
     "vintage",
-    "modern"
+    "modern",
+    "noir esintili yüksek kontrast",
+    "yumuşak pastel rüya",
+    "hiper gerçekçi dijital render",
+    "karanlık ve dramatik editoryal"
   ],
   "aesthetic": [
     "sinematik moda editoryali",
@@ -72,13 +94,18 @@
   "resolution": [
     "4K (3840x2160)",
     "8K (7680x4320)",
-    "1080p (1920x1080)"
+    "1080p (1920x1080)",
+    "12K (12288x6480)",
+    "Kare 2048x2048"
   ],
   "aspectRatio": [
     "16:9",
     "3:4",
     "1:1",
     "9:16",
-    "21:9"
+    "21:9",
+    "4:5",
+    "5:4",
+    "2:3"
   ]
 }

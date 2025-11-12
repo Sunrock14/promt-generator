@@ -2,7 +2,8 @@ import { useState } from 'react'
 import './App.css'
 import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
-import LanguageSwitcher from './components/LanguageSwitcher'
+import AppHeader from './components/AppHeader'
+import ExamplePromptsPage from './pages/ExamplePromptsPage'
 
 // Default example prompt - simple portrait
 const defaultPromptData = {
@@ -62,6 +63,7 @@ const defaultPromptData = {
 function App() {
   const [promptData, setPromptData] = useState(defaultPromptData)
   const [jsonOutput, setJsonOutput] = useState('')
+  const [activePage, setActivePage] = useState('generator')
 
   const updatePromptData = (path, value) => {
     setPromptData(prev => {
@@ -131,23 +133,27 @@ function App() {
     setJsonOutput('')
   }
 
+  const renderGenerator = () => (
+    <div className="app-container">
+      <LeftPanel
+        promptData={promptData}
+        updatePromptData={updatePromptData}
+        setJsonOutput={setJsonOutput}
+      />
+      <RightPanel
+        jsonOutput={jsonOutput}
+        setJsonOutput={setJsonOutput}
+        clearAll={clearAll}
+      />
+    </div>
+  )
+
   return (
     <div className="app-shell">
-      <div className="app-toolbar">
-        <LanguageSwitcher />
-      </div>
-      <div className="app-container">
-        <LeftPanel
-          promptData={promptData}
-          updatePromptData={updatePromptData}
-          setJsonOutput={setJsonOutput}
-        />
-        <RightPanel
-          jsonOutput={jsonOutput}
-          setJsonOutput={setJsonOutput}
-          clearAll={clearAll}
-        />
-      </div>
+      <AppHeader activePage={activePage} onNavigate={setActivePage} />
+      <main className={`app-main ${activePage === 'generator' ? 'generator-view' : 'examples-view'}`}>
+        {activePage === 'generator' ? renderGenerator() : <ExamplePromptsPage />}
+      </main>
     </div>
   )
 }

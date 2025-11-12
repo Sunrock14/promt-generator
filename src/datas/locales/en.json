@@ -16,7 +16,11 @@
     "portrait",
     "close-up",
     "medium shot",
-    "wide shot"
+    "wide shot",
+    "headshot",
+    "three-quarter shot",
+    "aerial perspective",
+    "macro detail"
   ],
   "setting": [
     "indoor photo studio",
@@ -24,7 +28,12 @@
     "urban",
     "nature",
     "beach",
-    "forest"
+    "forest",
+    "minimalist loft studio",
+    "night city skyline",
+    "desert dunes",
+    "snowy mountain peak",
+    "futuristic sci-fi set"
   ],
   "lensType": [
     "35mm prime lens",
@@ -32,7 +41,10 @@
     "85mm prime lens",
     "24-70mm zoom lens",
     "wide-angle lens",
-    "telephoto lens"
+    "telephoto lens",
+    "70-200mm telephoto zoom",
+    "macro lens",
+    "tilt-shift lens"
   ],
   "aperture": [
     "f/1.4",
@@ -40,27 +52,37 @@
     "f/2.8",
     "f/4",
     "f/5.6",
-    "f/8"
+    "f/8",
+    "f/11",
+    "f/16"
   ],
   "filmStock": [
     "Kodak Portra 400",
     "Kodak Portra 800",
     "Fujifilm Pro 400H",
     "Cinestill 800T",
-    "Ilford HP5"
+    "Ilford HP5",
+    "Kodak Ektar 100",
+    "Fujifilm Velvia 50"
   ],
   "iso": [
     "100",
     "200",
     "400",
     "800",
-    "1600"
+    "1600",
+    "3200",
+    "6400"
   ],
   "tone": [
     "realistic film photography",
     "digital photography",
     "vintage",
-    "modern"
+    "modern",
+    "noir-inspired high contrast",
+    "soft pastel dream",
+    "hyperrealistic digital render",
+    "dark and moody editorial"
   ],
   "aesthetic": [
     "cinematic fashion editorial",
@@ -72,13 +94,18 @@
   "resolution": [
     "4K (3840x2160)",
     "8K (7680x4320)",
-    "1080p (1920x1080)"
+    "1080p (1920x1080)",
+    "12K (12288x6480)",
+    "Square 2048x2048"
   ],
   "aspectRatio": [
     "16:9",
     "3:4",
     "1:1",
     "9:16",
-    "21:9"
+    "21:9",
+    "4:5",
+    "5:4",
+    "2:3"
   ]
 }
