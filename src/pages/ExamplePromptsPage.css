@@ -405,6 +405,8 @@
   .examples-page {
     flex-direction: column;
     overflow-y: auto;
+    height: auto;
+    /* Allow height to grow */
   }
 
   .examples-sidebar,
@@ -429,6 +431,7 @@
 }
 
 @media (max-width: 900px) {
+
   .examples-sidebar,
   .examples-list-panel {
     flex-direction: column;
@@ -436,5 +439,45 @@
 
   .meta-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .examples-page {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .examples-sidebar,
+  .examples-detail,
+  .examples-list-panel {
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+
+  .examples-list-panel {
+    max-height: 500px;
+    /* Give more space for list on mobile */
+  }
+
+  .detail-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .example-card {
+    flex-direction: column;
+  }
+
+  .example-thumb {
+    width: 100%;
+    height: 160px;
   }
 }

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import LanguageSwitcher from './LanguageSwitcher'
 import './AppHeader.css'
 import { useTranslation } from '../i18n/TranslationProvider'
@@ -20,47 +21,65 @@ const GitHubIcon = () => (
 
 const AppHeader = ({ activePage, onNavigate }) => {
   const { t } = useTranslation()
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const navItems = [
     { key: 'generator', label: t('common.nav.generator') },
     { key: 'examples', label: t('common.nav.examples') }
   ]
 
+  const handleNavigate = (key) => {
+    onNavigate(key)
+    setIsMobileMenuOpen(false)
+  }
+
   return (
     <header className="app-header">
-      <div className="brand-block">
-        <div className="brand-mark">PG</div>
-        <div className="brand-copy">
-          <span className="brand-title">{t('common.brandTitle')}</span>
-          <span className="brand-subtitle">{t('common.brandSubtitle')}</span>
+      <div className="header-main">
+        <div className="brand-block">
+          <div className="brand-mark">PG</div>
+          <div className="brand-copy">
+            <span className="brand-title">{t('common.brandTitle')}</span>
+            <span className="brand-subtitle">{t('common.brandSubtitle')}</span>
+          </div>
         </div>
+
+        <button
+          className="mobile-menu-btn"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span className={`hamburger ${isMobileMenuOpen ? 'open' : ''}`}></span>
+        </button>
       </div>
 
-      <nav className="primary-nav" aria-label={t('common.nav.label')}>
-        {navItems.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            className={`nav-link ${activePage === item.key ? 'active' : ''}`}
-            onClick={() => onNavigate(item.key)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
+      <div className={`header-content ${isMobileMenuOpen ? 'open' : ''}`}>
+        <nav className="primary-nav" aria-label={t('common.nav.label')}>
+          {navItems.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`nav-link ${activePage === item.key ? 'active' : ''}`}
+              onClick={() => handleNavigate(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
-      <div className="header-actions">
-        <a
-          href={GITHUB_URL}
-          className="github-link"
-          target="_blank"
-          rel="noreferrer"
-          aria-label={t('common.nav.githubLabel')}
-        >
-          <GitHubIcon />
-          <span>{t('common.nav.githubLabel')}</span>
-        </a>
-        <LanguageSwitcher />
+        <div className="header-actions">
+          <a
+            href={GITHUB_URL}
+            className="github-link"
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('common.nav.githubLabel')}
+          >
+            <GitHubIcon />
+            {/* <span>{t('common.nav.githubLabel')}</span> */}
+          </a>
+          <LanguageSwitcher />
+        </div>
       </div>
     </header>
   )

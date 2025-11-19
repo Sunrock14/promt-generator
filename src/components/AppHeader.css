@@ -103,19 +103,118 @@
   height: 18px;
 }
 
-@media (max-width: 900px) {
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 100;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  left: 0;
+  transition: transform 0.2s;
+}
+
+.hamburger::before {
+  top: -6px;
+}
+
+.hamburger::after {
+  top: 6px;
+}
+
+.hamburger.open {
+  background: transparent;
+}
+
+.hamburger.open::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.hamburger.open::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  justify-content: space-between;
+  margin-left: 2rem;
+}
+
+@media (max-width: 768px) {
   .app-header {
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    position: relative;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .header-content {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding-top: 1rem;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .header-content.open {
+    display: flex;
   }
 
   .primary-nav {
-    flex: 1;
-    flex-wrap: wrap;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
   }
 
   .header-actions {
+    flex-direction: column;
     width: 100%;
-    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .github-link {
+    justify-content: center;
+    width: 100%;
   }
 }
