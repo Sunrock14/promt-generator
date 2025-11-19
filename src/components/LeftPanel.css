@@ -150,3 +150,13 @@
 .left-panel::-webkit-scrollbar-thumb:hover {
   background: #505050;
 }
+
+@media (max-width: 768px) {
+  .left-panel {
+    border-right: none;
+    border-bottom: 2px solid #333;
+    padding: 1rem;
+    overflow-y: visible;
+    height: auto;
+  }
+}

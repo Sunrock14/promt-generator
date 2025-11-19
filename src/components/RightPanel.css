@@ -139,3 +139,15 @@
     flex: 1;
   }
 }
+
+@media (max-width: 768px) {
+  .right-panel {
+    height: auto;
+    min-height: 500px;
+    /* Ensure enough space for output */
+  }
+
+  .json-output {
+    min-height: 400px;
+  }
+}
